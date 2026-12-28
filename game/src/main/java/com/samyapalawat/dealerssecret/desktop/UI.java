@@ -1,13 +1,17 @@
+package com.samyapalawat.dealerssecret.desktop;
+
+import com.samyapalawat.dealerssecret.domain.*;
+
 /*
  * Program Description: The Dealer's Secret is a card game where the player
  * tries to figure out the dealer's hidden sorting rule by arranging cards.
  *
- * File Name: GameUI.java
+ * File Name: UI.java
  * File Description: Builds the Swing window and displays cards, buttons, and messages.
  *
  * Files in this Program:
  * Card.java, Deck.java, DealerSecret.java, Sorter.java,
- * Score.java, RoundRecord.java, GameController.java, GameUI.java
+ * Score.java, RoundRecord.java, GameController.java, UI.java
  *
  * Revision History:
  * Date          By       Action
@@ -20,7 +24,7 @@ import java.util.ArrayList;
 import javax.swing.*;
 import java.awt.*;
 
-public class GameUI {
+public class UI {
 
     private GameController controller;
 
@@ -36,7 +40,7 @@ public class GameUI {
     private JLabel scoreLabel;
     private JLabel actionLabel;
 
-    public GameUI(GameController controller) {
+    public UI(GameController controller) {
         this.controller = controller;
         buildWindow();
     }

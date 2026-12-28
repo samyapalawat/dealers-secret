@@ -1,3 +1,5 @@
+package com.samyapalawat.dealerssecret.domain;
+
 /*
  * Program Description: The Dealer's Secret is a card game where the player
  * tries to figure out the dealer's hidden sorting rule by arranging cards.
@@ -7,7 +9,7 @@
  *
  * Files in this Program:
  * Card.java, Deck.java, DealerSecret.java, Sorter.java,
- * Score.java, RoundRecord.java, GameController.java, GameUI.java
+ * Score.java, RoundRecord.java, GameController.java, UI.java
  *
  * Revision History:
  * Date          By       Action

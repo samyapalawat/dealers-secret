@@ -22,34 +22,22 @@ import javax.swing.SwingUtilities;
 
 public class GameController {
 
-    private Deck deck;
-    private DealerSecret secret;
-    private Sorter sorter;
-    private ArrayList<RoundRecord> history;
+    private final GameEngine engine;
     private GameUI ui;
-
-    private int totalScore;
-    private int roundNumber;
-
-    private ArrayList<Card> originalHand;
-    private ArrayList<Card> playerHand;
-
     private int selectedIndex = -1;
-    private boolean roundSubmitted = false;
-    private boolean gameOver = false;
 
-    // correct final guess bonuses for rounds 1 through 10
-    private static final int[] BONUSES = {
-        80, 68, 56, 44, 32, 20, 4, 3, 2, 1
-    };
 
     public GameController() {
-        deck = new Deck();
-        secret = new DealerSecret();
-        sorter = new Sorter(secret);
-        history = new ArrayList<RoundRecord>();
+        engine = new GameEngine();
+    }
 
-        totalScore = 0;
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            GameController game = new GameController();
+            game.startGame();
+        });
+    }
+
         roundNumber = 1;
     }
 
@@ -66,17 +54,14 @@ public class GameController {
         startRound();
     }
 
+
+
+
+
+    
     // deal 5 cards and reset the hand for the current round
     public void startRound() {
-        if (gameOver || roundNumber > 10) {
-            return;
-        }
-
-        originalHand = deck.drawHand();
-        playerHand = new ArrayList<Card>(originalHand);
-
-        selectedIndex = -1;
-        roundSubmitted = false;
+        engine.startRound();
 
         ui.displayHand(playerHand);
         ui.updateRound(roundNumber);
@@ -93,42 +78,36 @@ public class GameController {
 
     // select two card positions and swap them
     public void handleCardClick(int index) {
-
-        if (roundSubmitted || gameOver) {
-            return;
-        }
-
-        // First card selected
-        if (selectedIndex == -1) {
-            selectedIndex = index;
-            ui.highlightCard(selectedIndex);
-            return;
-        }
-
-        // Clicking the same card cancels selection
-        if (selectedIndex == index) {
-            selectedIndex = -1;
-            ui.highlightCard(-1);
-            return;
-        }
-
-        // save the first position before clearing selection
-        int firstIndex = selectedIndex;
-
-        // Swap the two cards
-        Card temp = playerHand.get(firstIndex);
-        playerHand.set(
-            firstIndex, playerHand.get(index)
-        );
-        playerHand.set(index, temp);
-
-        selectedIndex = -1;
-
-        // Refresh and highlight both swapped positions
-        ui.displayHand(playerHand);
-        ui.highlightCard(-1);
-        ui.showSwap(firstIndex, index);
+    if (engine.isRoundSubmitted() || engine.isGameOver()) {
+        return;
     }
+
+    // First card selected
+    if (selectedIndex == -1) {
+        selectedIndex = index;
+        ui.highlightCard(selectedIndex);
+        return;
+    }
+
+    // Clicking the same card cancels selection
+    if (selectedIndex == index) {
+        selectedIndex = -1;
+        ui.highlightCard(-1);
+        return;
+    }
+
+    int firstIndex = selectedIndex;
+
+    // GameEngine owns the actual swap
+    engine.swapCards(firstIndex, index);
+
+    selectedIndex = -1;
+
+    // Update the interface
+    ui.displayHand(engine.getPlayerHand());
+    ui.highlightCard(-1);
+    ui.showSwap(firstIndex, index);
+}
 
     // sort the hand, calculate the score, and save the round
     public void submitHand() {
