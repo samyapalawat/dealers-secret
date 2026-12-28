@@ -41,6 +41,22 @@ public class DealerSecret {
         parityRule = rules[new Random().nextInt(rules.length)];
     }
 
+    DealerSecret(Card.Suit[] order, ParityRule rule){
+
+        if (order == null || order.length != 4 || rule == null) {
+            throw new IllegalArgumentException("Invalid dealer rules");
+        }
+
+        if (Arrays.stream(order).anyMatch(suit -> suit == null)
+                || Arrays.stream(order).distinct().count() != 4) {
+            throw new IllegalArgumentException("Suit order must contain four unique suits");
+        }
+
+
+        suitPriority = order.clone();
+        parityRule = rule;
+    }
+
     // compare suit first, parity within the suit, then rank
     public int compareCards (Card cardA, Card cardB){
         // the suit with higher priority should come first
@@ -75,6 +91,11 @@ public class DealerSecret {
 
     // the guess is only correct if parity and all 4 suit positions match
     public boolean checkGuess(Card.Suit[] guessedOrder, ParityRule guessedParity) {
+        if (guessedOrder == null || guessedOrder.length != 4) {
+            return false;
+        }
+
+
 
        if (guessedParity != parityRule) {
             return false;

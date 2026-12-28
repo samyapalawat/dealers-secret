@@ -41,6 +41,10 @@ public class Deck {
 
     // deal 5 cards and remove them so they cannot repeat
     public ArrayList<Card> drawHand() {
+        if (deck.size() < 5) {
+            throw new IllegalStateException("Not enough cards to deal a hand");
+        }
+        
         ArrayList<Card> hand = new ArrayList<Card> (5);
 
         for (int i = 0; i < 5; ++i){
