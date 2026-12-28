@@ -19,8 +19,8 @@ package com.samyapalawat.dealerssecret.domain;
  */
 
 public class Card {
-    private int rank;
-    private Suit suit;
+    private final int rank;
+    private final Suit suit;
 
     // suit symbols used when displaying each card
     public enum Suit {
@@ -46,8 +46,12 @@ public class Card {
             throw new IllegalArgumentException("Rank must be between 1 and 13.");
         }
 
-        rank = r;
-        suit = s;
+        if (s == null) {
+            throw new IllegalArgumentException("Suit cannot be null");
+        }
+
+        this.rank = r;
+        this.suit = s;
     }
 
     public Suit getSuit() {

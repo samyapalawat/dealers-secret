@@ -1,3 +1,4 @@
+package com.samyapalawat.dealerssecret.domain;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -20,6 +21,19 @@ public class CardTest {
         assertEquals(12, queen.getRank());
         assertTrue(queen.isEven());
         assertEquals("Q♦", queen.toString());
+    }
+
+    
+    @Test
+    void rejectsInvalidCards() {
+        assertThrows(IllegalArgumentException.class,
+            () -> new Card(0, Card.Suit.HEARTS));
+
+        assertThrows(IllegalArgumentException.class,
+            () -> new Card(14, Card.Suit.SPADES));
+
+        assertThrows(IllegalArgumentException.class,
+            () -> new Card(5, null));
     }
 
 

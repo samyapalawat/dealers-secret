@@ -18,6 +18,9 @@ public class Session {
     private boolean roundSubmitted;
     private boolean gameOver;
 
+    private static final int TOTAL_ROUNDS = 10;
+    private static final int SCORING_ROUNDS = 6;
+
     private static final int[] BONUSES = {
         80, 68, 56, 44, 32, 20, 4, 3, 2, 1
     };
@@ -64,13 +67,21 @@ public class Session {
         return gameOver;
     }
 
+    public int getTotalRounds() {
+        return TOTAL_ROUNDS;
+    }
+
+    public int getScoringRounds() {
+        return SCORING_ROUNDS;
+    }
+
 
 
 
     //engine methods for game logic
 
     public void startRound() {
-        if (gameOver || roundNumber > 10 || originalHand != null) {
+        if (gameOver || roundNumber > TOTAL_ROUNDS || originalHand != null) {
             return;
         }
 
@@ -82,6 +93,13 @@ public class Session {
     public void swapCards(int first, int second) {
         if (gameOver || roundSubmitted || playerHand == null) {
             throw new IllegalStateException("No active round");
+        }
+
+        if (first < 0 || first >= playerHand.size()
+                || second < 0 || second >= playerHand.size()) {
+            throw new IndexOutOfBoundsException(
+                "Card indices must be between 0 and " + (playerHand.size() - 1)
+            );
         }
 
 
@@ -103,7 +121,7 @@ public class Session {
         );
 
         // rounds 7-10 are for investigation, so only 1-6 add points
-        if (roundNumber <= 6) {
+        if (roundNumber <= SCORING_ROUNDS) {
             totalScore += score.getPairwisePoints();
         }
 
@@ -122,7 +140,7 @@ public class Session {
     }
 
     public void nextRound(){
-        if (gameOver || !roundSubmitted || roundNumber >= 10) {
+        if (gameOver || !roundSubmitted || roundNumber >= TOTAL_ROUNDS) {
             throw new IllegalStateException("Cannot proceed to next round");
         }
 

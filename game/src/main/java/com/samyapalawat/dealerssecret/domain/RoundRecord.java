@@ -23,10 +23,10 @@ import java.util.ArrayList;
 public class RoundRecord {
 
     private int roundNumber;
-    private ArrayList<Card> originalHand;
-    private ArrayList<Card> playerOrder;
-    private ArrayList<Card> dealerOrder;
-    private Score score;
+    private final ArrayList<Card> originalHand;
+    private final ArrayList<Card> playerOrder;
+    private final ArrayList<Card> dealerOrder;
+    private final Score score;
 
     // copy all three hands so past rounds do not change after a swap
     public RoundRecord(int roundNumber, ArrayList<Card> originalHand, ArrayList<Card> playerOrder, ArrayList<Card> dealerOrder, Score score) {
@@ -44,18 +44,15 @@ public class RoundRecord {
     }
 
     public ArrayList<Card> getOriginalHand() {
-        return originalHand;
-
+        return new ArrayList<>(originalHand);
     }
 
     public ArrayList<Card> getPlayerOrder() {
-        return playerOrder;
-
+        return new ArrayList<>(playerOrder);
     }
 
     public ArrayList<Card> getDealerOrder() {
-        return dealerOrder;
-
+        return new ArrayList<>(dealerOrder);
     }
 
     public Score getScore() {
