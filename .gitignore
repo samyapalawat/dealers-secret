@@ -1,6 +1,7 @@
 # Compiled Java files
 *.class
 
+
 # Build output
 target/
 build/
@@ -22,3 +23,11 @@ bin/
 
 # Log files
 *.log
+
+
+# Local SQLite databases
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
